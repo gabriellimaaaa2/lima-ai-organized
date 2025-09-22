@@ -537,12 +537,17 @@
                 }
             });
 
-            // Load saved API key
+            // Load saved API key or set default
             const savedKey = localStorage.getItem('lima_ai_gemini_key');
+            const defaultKey = 'AIzaSyDYBcHa3V85DjEOL0yQRdiQh8gm4YQn2lk';
+            
             if (savedKey) {
                 document.getElementById('geminiKey').value = savedKey;
-                document.getElementById('geminiKey').dispatchEvent(new Event('input'));
+            } else {
+                document.getElementById('geminiKey').value = defaultKey;
+                localStorage.setItem('lima_ai_gemini_key', defaultKey);
             }
+            document.getElementById('geminiKey').dispatchEvent(new Event('input'));
 
             // Enter key handler
             document.getElementById('messageInput').addEventListener('keypress', function(e) {
